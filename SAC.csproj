@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SAC</RootNamespace>
+    <AssemblyName>SAC</AssemblyName>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- CS# перешёл на .NET 10 начиная примерно с v1.0.370, поэтому TargetFramework здесь
+         net10.0, а не net8.0, как в основной (net8.0/1.0.305) версии проекта. -->
+    <PackageReference Include="CounterStrikeSharp.API" Version="1.0.373" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <!-- CS2TraceRay больше не нужен: начиная с v1.0.372 в сам CS# добавлена нативная
+         трассировка лучей (CounterStrikeSharp.API.Modules.Utils.Trace) — WallhackModule
+         переписан на неё, лишняя стороннняя зависимость убрана. -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Config\sac_config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
